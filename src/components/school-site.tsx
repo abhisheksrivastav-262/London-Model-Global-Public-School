@@ -46,12 +46,13 @@ export function AdmissionForm({ compact = false, submitLabel = "Continue to What
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const url = buildAdmissionWhatsAppUrl({ parentName: String(data.get("parentName") ?? ""), studentName: String(data.get("studentName") ?? ""), mobile: String(data.get("mobile") ?? ""), classApplyingFor: String(data.get("classApplyingFor") ?? ""), message: String(data.get("message") ?? "") });
+    const url = buildAdmissionWhatsAppUrl({ fatherName: String(data.get("fatherName") ?? ""), studentName: String(data.get("studentName") ?? ""), mobile: String(data.get("mobile") ?? ""), address: String(data.get("address") ?? ""), classApplyingFor: String(data.get("classApplyingFor") ?? ""), message: String(data.get("message") ?? "") });
     window.open(url, "_blank", "noopener,noreferrer");
   };
   return <form className="enquiry-form" onSubmit={submit}>
-    <div className="form-row"><label className="form-field"><span>Parent name <i>*</i></span><input name="parentName" autoComplete="name" required placeholder="Your full name" /></label><label className="form-field"><span>Student name <i>*</i></span><input name="studentName" required placeholder="Student’s full name" /></label></div>
+    <div className="form-row"><label className="form-field"><span>Father name <i>*</i></span><input name="fatherName" autoComplete="name" required placeholder="Father’s full name" /></label><label className="form-field"><span>Student name <i>*</i></span><input name="studentName" required placeholder="Student’s full name" /></label></div>
     <div className="form-row"><label className="form-field"><span>Mobile number <i>*</i></span><input name="mobile" type="tel" autoComplete="tel" inputMode="numeric" pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number" required placeholder="10-digit mobile number" /><small>Enter a valid 10-digit Indian number.</small></label><label className="form-field"><span>Class applying for <i>*</i></span><select name="classApplyingFor" defaultValue="" required><option value="" disabled>Select a class</option>{["Play Group", "Nursery", "Kindergarten", "Class I", "Class II", "Class III", "Class IV", "Class V", "Class VI", "Class VII", "Class VIII"].map((grade) => <option key={grade}>{grade}</option>)}</select></label></div>
+    <label className="form-field form-field--full"><span>Address <i>*</i></span><textarea name="address" rows={2} autoComplete="street-address" required placeholder="Enter your full address" /></label>
     {!compact && <label className="form-field form-field--full"><span>Message <small>(optional)</small></span><textarea name="message" rows={3} placeholder="Anything you’d like us to know?" /></label>}
     <button className="button button--submit" type="submit">{submitLabel} <ArrowRight size={17} /></button><p className="form-privacy">Your enquiry opens in WhatsApp. This website does not store your details.</p>
   </form>;

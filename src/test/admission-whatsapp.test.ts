@@ -6,9 +6,10 @@ describe("buildAdmissionWhatsAppUrl", () => {
   it("opens the school's WhatsApp with all enquiry details and the optional message", () => {
     const url = new URL(
       buildAdmissionWhatsAppUrl({
-        parentName: "Asha Kumar",
+        fatherName: "Asha Kumar",
         studentName: "Ravi Kumar",
         mobile: "+91 98765 43210",
+        address: "12 School Road, Siwan",
         classApplyingFor: "Class III",
         message: "Please share the admission details.",
       }),
@@ -19,9 +20,10 @@ describe("buildAdmissionWhatsAppUrl", () => {
     expect(url.searchParams.get("text")).toBe(
       [
         "Hello, I would like to enquire about admission at London Model Global Public School.",
-        "Parent name: Asha Kumar",
+        "Father name: Asha Kumar",
         "Student name: Ravi Kumar",
         "Mobile number: +91 98765 43210",
+        "Address: 12 School Road, Siwan",
         "Class applying for: Class III",
         "Message: Please share the admission details.",
       ].join("\n"),
@@ -31,9 +33,10 @@ describe("buildAdmissionWhatsAppUrl", () => {
   it("omits an empty optional message", () => {
     const url = new URL(
       buildAdmissionWhatsAppUrl({
-        parentName: "Asha Kumar",
+        fatherName: "Asha Kumar",
         studentName: "Ravi Kumar",
         mobile: "9876543210",
+        address: "Shivdah, Siwan",
         classApplyingFor: "Nursery",
         message: "  ",
       }),
